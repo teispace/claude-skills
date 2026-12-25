@@ -18,9 +18,9 @@ PLUGINS = Path(__file__).resolve().parents[1] / "plugins"
 def write(evals, name, prompt, skill, fires):
     case = evals / name
     (case / "graders").mkdir(parents=True)
-    (case / "prompt.md").write_bytes(f"---\nmax_turns: 4\ntimeout_seconds: 180\nallowed_tools: [Read, Glob, Grep, Skill]\ntags: [trigger, {skill}]\n---\n\n{prompt}\n".encode("utf-8"))
+    (case / "prompt.md").write_bytes(f"---\nmax_turns: 4\ntimeout_seconds: 180\nallowed_tools: [Read, Glob, Grep, Skill]\ntags: [trigger, {skill}]\n---\n\n{prompt}\n".encode())
     limits = "min: 1" if fires else "min: 0\nmax: 0\narm: both"
-    (case / "graders/skill.md").write_bytes(f"---\ntype: tool_used\ntool: Skill\ninput_match: '\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?{skill}\"'\n{limits}\n---\n".encode("utf-8"))
+    (case / "graders/skill.md").write_bytes(f"---\ntype: tool_used\ntool: Skill\ninput_match: '\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?{skill}\"'\n{limits}\n---\n".encode())
 
 
 def main():
