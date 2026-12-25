@@ -1,0 +1,69 @@
+{
+  "checked": "2026-12-25",
+  "note": "Upload sizes and limits change. Read the source again before a paid campaign. `safe` is top, right, bottom, left as shares of the frame.",
+  "presets": {
+    "youtube": {
+      "for": "YouTube, wide",
+      "size": [1920, 1080], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 384, "lufs": -14, "peak": -1,
+      "sources": ["https://support.google.com/youtube/answer/1722171"],
+      "unsure": ["YouTube does not publish a loudness target. -14 LUFS is what others measured."]
+    },
+    "youtube-4k": {
+      "for": "YouTube, 2160p",
+      "size": [3840, 2160], "codec": "h264", "mbps": {"30": 45, "60": 68}, "audio_kbps": 384, "lufs": -14, "peak": -1,
+      "sources": ["https://support.google.com/youtube/answer/1722171"], "unsure": []
+    },
+    "shorts": {
+      "for": "YouTube Shorts",
+      "size": [1080, 1920], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 384, "lufs": -14, "peak": -1, "max_seconds": 180,
+      "safe": [0.12, 0.16, 0.25, 0.05],
+      "sources": ["https://support.google.com/youtube/answer/15424877"],
+      "unsure": ["YouTube publishes no safe area for Shorts. The numbers are a cautious estimate."]
+    },
+    "reels": {
+      "for": "Instagram and Facebook Reels",
+      "size": [1080, 1920], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 256, "lufs": -14, "peak": -1, "max_seconds": 180,
+      "safe": [0.14, 0.06, 0.35, 0.06],
+      "sources": ["https://help.instagram.com/1038071743007909"],
+      "unsure": ["The safe area is quoted for ads by secondary sources.", "Sources disagree on the longest length; 180 s is the careful choice."]
+    },
+    "tiktok": {
+      "for": "TikTok",
+      "size": [1080, 1920], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 256, "lufs": -14, "peak": -1, "max_seconds": 600, "max_mb": 500,
+      "safe": [0.13, 0.13, 0.25, 0.05],
+      "sources": ["https://ads.tiktok.com/help/article/video-ads-specifications"],
+      "unsure": ["Limits are those for ads.", "TikTok gives its safe area as files that depend on the caption's length. The numbers are a cautious estimate."]
+    },
+    "square": {
+      "for": "feeds, 1:1",
+      "size": [1080, 1080], "codec": "h264", "mbps": {"30": 8, "60": 12}, "audio_kbps": 256, "lufs": -14, "peak": -1, "sources": [], "unsure": []
+    },
+    "feed": {
+      "for": "feeds, 4:5",
+      "size": [1080, 1350], "codec": "h264", "mbps": {"30": 9, "60": 13}, "audio_kbps": 256, "lufs": -14, "peak": -1, "sources": [], "unsure": []
+    },
+    "linkedin": {
+      "for": "LinkedIn, wide",
+      "size": [1920, 1080], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 256, "lufs": -14, "peak": -1, "max_seconds": 900, "max_mb": 5000,
+      "sources": ["https://www.linkedin.com/help/linkedin/answer/a564109"], "unsure": []
+    },
+    "x": {
+      "for": "X",
+      "size": [1920, 1080], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 256, "lufs": -14, "peak": -1, "max_seconds": 140, "max_mb": 512,
+      "sources": [], "unsure": ["The help page could not be read. 140 s and 512 MB are the limits usually quoted for free accounts."]
+    },
+    "web": {
+      "for": "a web page: small, plays without sound",
+      "size": [1280, 720], "codec": "h264", "crf": 24, "audio_kbps": 128, "lufs": -16, "peak": -1, "sources": [], "unsure": []
+    },
+    "broadcast": {
+      "for": "European loudness (EBU R 128) in a ProRes file; ask the station for its own sheet",
+      "size": [1920, 1080], "codec": "prores", "lufs": -23, "peak": -1,
+      "sources": ["https://tech.ebu.ch/publications/r128"], "unsure": ["Every station has its own delivery sheet."]
+    },
+    "master": {
+      "for": "the file to keep: ProRes 422 HQ at the size and loudness it has",
+      "codec": "prores", "sources": [], "unsure": []
+    }
+  }
+}

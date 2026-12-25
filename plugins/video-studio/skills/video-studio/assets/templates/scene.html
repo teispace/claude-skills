@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scene</title>
+<style>
+  /* Sizes in vmin or cqw follow every shape. Fixed pixels do not. */
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { display: grid; place-items: center; background: #14161a; color: #f4f1ea; font: 600 9vmin/1.1 system-ui, sans-serif; }
+  @media (max-aspect-ratio: 1/1) { body { font-size: 12vmin; } }
+</style>
+</head>
+<body>
+<h1 id="line">Replace this scene.</h1>
+<script type="module">
+  import { stage, split } from '../_lib/stage.js';
+
+  const words = split(document.getElementById('line'));
+
+  stage(({ beats, ramp, spring }) => {
+    words.forEach((word, i) => {
+      const start = beats(i * 0.5);
+      word.style.opacity = ramp(start, start + 0.12);
+      word.style.transform = `translateY(${(1 - spring(start, { damping: 0.75 })) * 0.6}em)`;
+    });
+  });
+</script>
+</body>
+</html>
