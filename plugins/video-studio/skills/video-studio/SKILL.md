@@ -1,6 +1,6 @@
 ---
 name: video-studio
-description: Plans and runs any video job from brief to upload - promos, launch and brand films, explainers, documentaries, music videos, courses, product films, reels. Use when someone asks to make, produce or plan a video, to set up or continue a video project, to organise footage, to choose between video tools or MCP servers, or to see what their computer can render.
+description: Plans and runs any video job from brief to upload - promos, launch and brand films, explainers, documentaries, podcasts with clips, courses, product films, reels, YouTube. Use when someone asks to make, produce or plan a video or a whole set, to set up or continue a video project, to organise footage, to choose between video tools or MCP servers, or to see what their computer can render.
 license: MIT
 compatibility: Needs Python 3.9+ and ffmpeg. HTML scenes also need Chrome, Edge or Chromium and Node 22+.
 ---
@@ -69,6 +69,8 @@ Read what is there first: files, website, brand guide, earlier messages. Then as
 
 Then look up the type of video in [references/types.md](references/types.md). It gives the usual shape, length and pitfalls of twenty kinds.
 
+**If they want a whole set** (a promo in all shapes, a podcast with clips, a course, a month of shorts), follow the matching plan in [references/workflows.md](references/workflows.md). It leaves the person two or three decisions and gives every file at the end.
+
 ## 3. Know the computer
 
 ```bash
@@ -114,7 +116,7 @@ Choose by what each scene is made of. One film can mix engines; frames join clea
 | Filmed or recorded | `studio assemble`, FFmpeg | `video-edit` |
 | Impossible to film or draw in time | An AI clip, with approval and disclosure | `video-footage` |
 
-The full list with licences, costs, when not to use each, and what to do when one is missing: [references/tools.md](references/tools.md). MCP servers for Blender, browsers, voices and design files: [references/mcp.md](references/mcp.md).
+The full list with licences, costs, when not to use each, and what to do when one is missing: [references/tools.md](references/tools.md). MCP servers for Adobe programs, Resolve, Blender, browsers, voices and online services: [references/mcp.md](references/mcp.md).
 
 Use what is installed. Ask before installing anything large or global. Prefer a virtual environment inside `work/`.
 

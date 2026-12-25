@@ -50,7 +50,9 @@ studio deliver review/film-1920x1080.mp4 --for youtube linkedin web master -o ou
 
 Each file gets the platform's size, bit rate, loudness and colour tags, and is measured again. The master is never changed. `master` makes a ProRes file to keep. Keep the film's own frame rate: platforms want it as it was made.
 
-The presets carry their sources, the date they were read and what is **not certain**. Tell the person about the uncertain ones that matter to them. Limits change, so read the platform's page again before a paid campaign. Details for each: [references/platforms.md](references/platforms.md).
+The presets carry their sources, the date they were read and what is **not certain**. Tell the person about the uncertain ones that matter to them. Television, cinema and large streaming services: [references/broadcast.md](references/broadcast.md). A film longer than a quarter of an hour is encoded in parts, so a stopped job carries on. `--keep-tags` keeps chapters.
+
+Limits change, so read the platform's page again before a paid campaign. Details for each: [references/platforms.md](references/platforms.md).
 
 ## 4. Other shapes
 

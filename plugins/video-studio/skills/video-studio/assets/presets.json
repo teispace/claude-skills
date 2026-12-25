@@ -8,6 +8,11 @@
       "sources": ["https://support.google.com/youtube/answer/1722171"],
       "unsure": ["YouTube does not publish a loudness target. -14 LUFS is what others measured."]
     },
+    "youtube-1440p": {
+      "for": "YouTube, 1440p",
+      "size": [2560, 1440], "codec": "h264", "mbps": {"30": 16, "60": 24}, "audio_kbps": 384, "lufs": -14, "peak": -1,
+      "sources": ["https://support.google.com/youtube/answer/1722171"], "unsure": []
+    },
     "youtube-4k": {
       "for": "YouTube, 2160p",
       "size": [3840, 2160], "codec": "h264", "mbps": {"30": 45, "60": 68}, "audio_kbps": 384, "lufs": -14, "peak": -1,
@@ -33,6 +38,17 @@
       "safe": [0.13, 0.13, 0.25, 0.05],
       "sources": ["https://ads.tiktok.com/help/article/video-ads-specifications"],
       "unsure": ["Limits are those for ads.", "TikTok gives its safe area as files that depend on the caption's length. The numbers are a cautious estimate."]
+    },
+    "stories": {
+      "for": "Instagram and Facebook Stories",
+      "size": [1080, 1920], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 256, "lufs": -14, "peak": -1, "max_seconds": 60,
+      "safe": [0.14, 0.06, 0.2, 0.06],
+      "sources": [], "unsure": ["60 s and the safe area are the numbers usually quoted; Meta's pages could not be read."]
+    },
+    "threads": {
+      "for": "Threads",
+      "size": [1080, 1920], "codec": "h264", "mbps": {"30": 10, "60": 15}, "audio_kbps": 128, "lufs": -14, "peak": -1, "max_seconds": 300, "max_mb": 1000,
+      "sources": ["https://developers.facebook.com/docs/threads/overview"], "unsure": []
     },
     "square": {
       "for": "feeds, 1:1",
@@ -60,6 +76,16 @@
       "for": "European loudness (EBU R 128) in a ProRes file; ask the station for its own sheet",
       "size": [1920, 1080], "codec": "prores", "lufs": -23, "peak": -1,
       "sources": ["https://tech.ebu.ch/publications/r128"], "unsure": ["Every station has its own delivery sheet."]
+    },
+    "broadcast-us": {
+      "for": "American loudness (ATSC A/85) in a ProRes file; ask the station for its own sheet",
+      "size": [1920, 1080], "codec": "prores", "lufs": -24, "peak": -2,
+      "sources": ["https://www.atsc.org/"], "unsure": ["Every station has its own delivery sheet."]
+    },
+    "podcast": {
+      "for": "a video episode for podcast apps",
+      "size": [1920, 1080], "codec": "h264", "mbps": {"30": 8, "60": 12}, "audio_kbps": 192, "lufs": -16, "peak": -1,
+      "sources": [], "unsure": ["-16 LUFS is a habit of podcast apps, not a standard."]
     },
     "master": {
       "for": "the file to keep: ProRes 422 HQ at the size and loudness it has",

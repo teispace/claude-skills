@@ -8,6 +8,11 @@
 - [Shorts, reels and clips](#shorts-reels-and-clips)
 - [Framing for tall](#framing-for-tall)
 - [Events and montage](#events-and-montage)
+- [Adverts and brand edits](#adverts-and-brand-edits)
+- [Product, food, property](#product-food-property)
+- [Vlog and travel](#vlog-and-travel)
+- [Music video and dance](#music-video-and-dance)
+- [Sport and games](#sport-and-games)
 - [Lessons and screen recordings](#lessons-and-screen-recordings)
 - [Two cameras or a separate microphone](#two-cameras-or-a-separate-microphone)
 
@@ -67,6 +72,40 @@ Automatic face tracking helps with long clips. Smooth it, and hold it still whil
 5. Keep real sound: a door, a laugh, applause. Let it break through the music two or three times.
 6. Slow motion only for footage shot at a high frame rate.
 
+## Adverts and brand edits
+
+1. One promise. Write it down; cut whatever does not serve it.
+2. The first second shows the product, a face or a problem. The brand is recognisable by the third second without a logo, by colour, type or sound.
+3. Cut 30 s first, then 15, then 6. The short ones are new edits with one idea each, not faster versions.
+4. Make three different openings for the same body if they want to test. Name files by what differs.
+5. Every claim, price and date has its proof and an end date. Paid partnerships and actors as customers are labelled.
+6. A brand kit in `brand/`: logo files, colours, fonts, lower third, end card, sound. Use those, exactly.
+
+## Product, food, property
+
+- Detail, use, whole. Hands give scale.
+- Match colour to the real thing; a buyer will compare.
+- Property: in walking order, true lens, real daylight, no removed power lines.
+- Food: steam, cut, pour, bite. Two seconds each.
+
+## Vlog and travel
+
+- A question in the first ten seconds that the end answers.
+- Talking parts carry it; everything else covers them. Keep place sound under both.
+- Skip the journey unless something happened on it.
+
+## Music video and dance
+
+- Cut on the phrase, the bar, then the beat. `studio study song-film.mp4` measures the tempo.
+- Playback: sync each take to the song with `studio sync song.wav take-1.mp4 take-2.mp4`, then change take like a camera.
+- Dance needs whole bodies and long shots. Cut on an accent, and never hide a step.
+
+## Sport and games
+
+- The moment, then again slower, then the reaction. Leave the score visible.
+- Slow motion needs 100 frames a second or more from the camera.
+- Broadcast pictures of matches belong to someone, also ten seconds of them.
+
 ## Lessons and screen recordings
 
 - The result first, 5 to 10 s.
@@ -78,10 +117,10 @@ Automatic face tracking helps with long clips. Smooth it, and hold it still whil
 
 ## Two cameras or a separate microphone
 
-Line up by a clap: the frame where the hands meet and the spike in the sound. Without one, compare the two sound tracks in an editor, or by eye on a waveform:
+`studio sync recorder.wav cam-a.mp4 cam-b.mp4 -o cut.json` lines them up by their sound; see [cut-list.md](cut-list.md). When a camera has no usable sound, use a clap: the frame where the hands meet and the spike in the sound. To see a waveform:
 
 ```bash
 ffmpeg -i in.mp4 -filter_complex "[0:a]showwavespic=s=1800x300[v]" -map "[v]" -frames:v 1 wave.png
 ```
 
-Check at the end as well as at the start. Over an hour, recorders drift by some frames. If so, cut the long take into parts and line up each.
+Check at the end as well as at the start. Over an hour, recorders drift by some frames; `sync` writes that into `rate`.

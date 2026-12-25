@@ -1,6 +1,6 @@
 ---
 name: video-edit
-description: Edits real footage - trims, removes pauses and bad takes, cuts talking heads, interviews and podcasts, pulls shorts and reels out of long videos, builds event films and montages, reframes, stabilises, speeds up and colour-corrects. Use when someone has recorded video and wants it cut, tightened, joined, cleaned up, turned into clips or colour matched, with ffmpeg or auto-editor.
+description: Edits real footage of any length - trims, removes pauses and bad takes, syncs cameras, cuts talks, podcasts and documentaries, pulls shorts out of long videos, builds event films, reframes, keys green screen, stabilises, colour-corrects. Use when someone has recorded video and wants it cut, tightened, joined, cleaned up, turned into clips, or passed on to Premiere, Resolve or Final Cut.
 license: MIT
 compatibility: Needs Python 3.9+, ffmpeg and the video-studio skill beside this one. A speech tool for edits by transcript.
 ---
@@ -19,6 +19,8 @@ studio catalog raw
 
 Read `catalog.md`, then open the contact sheets. Note problems: changing frame rate, HDR, wrong way up, no sound, copies. For speech, make a transcript with word times first (`video-captions`). An edit of someone talking is mostly an edit of text.
 
+Two cameras or a separate recorder: `studio sync` lines them up by sound. Heavy 4K or an hour of footage: `studio proxy` first.
+
 ## 2. Decide the story before cutting
 
 | Footage | Decide |
@@ -27,6 +29,7 @@ Read `catalog.md`, then open the contact sheets. Note problems: changing frame r
 | Interview, podcast | The themes; which answers stand alone |
 | Event, travel | Beginning, one high moment, end; whose day is it? |
 | Screen lesson | The result; steps; what is waiting time |
+| An hour or more | Paper edit, rough cut, fine cut, lock: [references/long-form.md](references/long-form.md) |
 | Shorts from a long video | Moments that are complete without the rest |
 
 Write it as a list with times and one line of reason each, and show it before cutting in the standard and film lanes. Meaning must not change: do not join halves of two sentences into a third that was never said.
@@ -49,7 +52,9 @@ studio assemble work/cut.json -o review/edit-v1.mp4
 
 `pauses` proposes a list without the gaps. It listens for level only, so read its result against the transcript. `assemble` makes each clip once and keeps it: changing a line remakes only that clip. Sound and picture stay in step to the sample, and each join gets a few milliseconds of fade against clicks.
 
-A clip can have `speed`, `gain`, `mute`, `fit` (fill, pad or blur), `x` and `y` for the crop, `filter` for colour, and `note`.
+It also holds dissolves, sound that starts before its picture, slow moves over stills, cutaways, logos and lower thirds, music that gives way to speech, several cameras on one clock, ProRes masters and films of any length. All fields: [references/cut-list.md](references/cut-list.md).
+
+`pauses --words words.json --drop um,uh` takes out filler words as well. After cutting, `studio captions retime` moves the transcript to the new times.
 
 ## 4. Where to cut
 
@@ -76,9 +81,11 @@ Two pictures for each join, just before and after. Look for jumps, blinks, half-
 
 After the cut, never before. In this order: exposure, white, contrast, match shots to one reference, then a look. Compare on a sheet. Keep skin believable, and check it on every skin tone in the film. Stabilising, noise, flicker, HDR phone footage, wind and hum: [references/recipes.md](references/recipes.md).
 
-## 7. Hand over to an editor
+Green screen, split screens, hiding faces, freeze, time-lapse, grain, transparent titles, 360: [references/effects.md](references/effects.md).
 
-Some people want to finish in Resolve, Premiere or Final Cut. `auto-editor talk.mp4 --export premiere` (or `resolve`, `final-cut-pro`) gives a timeline without silences. Otherwise give them the clips folder, the cut list and the transcript.
+## 7. Pass it on, or work in a team
+
+`studio export cut.json -o film.otio` (Resolve, Premiere), `.fcpxml` (Final Cut) or `.edl`. Send the footage and a reference film with it. Names, versions, review rounds, colour order, quality control, releases and archive: [references/professional.md](references/professional.md).
 
 ## Done when
 
