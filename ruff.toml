@@ -1,0 +1,10 @@
+target-version = "py39"
+line-length = 170
+
+[lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["E501", "B904", "E741", "UP031", "UP036"]  # our errors are messages for people; the cause is in the text
+
+[lint.per-file-ignores]
+# Scene files find their helper beside them before they import it.
+"**/scene.py" = ["E402"]
