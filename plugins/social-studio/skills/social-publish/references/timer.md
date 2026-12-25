@@ -2,6 +2,8 @@
 
 `social due --live` looks at every post, sends those that are approved and due, and ends. Something has to start it, about every ten minutes.
 
+A post that a network refused, or that ended as `UNSURE`, is not tried again by the timer. It waits for a person, so read the log.
+
 ## Which way
 
 | Way | Good for | Mind |
@@ -42,10 +44,11 @@ jobs:
         run: |
           git config user.name "social timer"
           git config user.email "social@example.invalid"
-          git add social/queue && git commit -m "chore: record what was sent" && git push || true
+          git add social/queue
+          git diff --cached --quiet || { git commit -m "chore: record what was sent" && git push; }
 ```
 
-Copy the `scripts` folder of this skill to `tools/social`. The last step matters: without it the next run does not know what went out, and posts it again. If the push fails, stop the timer and look. A schedule needs at least five minutes between runs.
+Copy the `scripts` folder of this skill to `tools/social`. The last step matters: without it the next run does not know what went out, and posts it again. If the push fails, the run turns red: stop the timer at once and look. A schedule needs at least five minutes between runs.
 
 ## Stop it
 

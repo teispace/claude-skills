@@ -24,4 +24,4 @@ This tool therefore has no likes, no follows, no cold messages and no answers to
 
 ## Not covered here
 
-Films on LinkedIn, Bluesky and X's long uploads for Premium accounts; polls; Pinterest, Reddit, Snapchat, WhatsApp. For Reddit read the rules of the community first: many forbid promotion.
+Films on LinkedIn, Bluesky and X's long uploads for Premium accounts; polls; Bluesky accounts on a server other than Bluesky's own; Pinterest, Reddit, Snapchat, WhatsApp. For Reddit read the rules of the community first: many forbid promotion.
