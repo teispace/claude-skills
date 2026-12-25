@@ -1,0 +1,11 @@
+file,kind,made_by,source,licence,may_use_commercially,credit_needed,date,notes
+audio/effects/click.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"click, seed 1"
+audio/effects/tick.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"tick, seed 1"
+audio/effects/pop.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"pop, seed 1"
+audio/effects/thud.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"thud, seed 1"
+audio/effects/bell.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"bell, seed 1"
+audio/effects/whoosh.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"whoosh, seed 1"
+audio/effects/riser.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"riser, seed 1"
+audio/effects/typing.wav,sound,video-studio fx,"own work, made by arithmetic",own work,yes,,2026-12-25,"typing, seed 1"
+assets/images/dough-end-wide.png,picture,Made here,last frame of scenes/dough,MIT,yes,,2026-12-25,
+assets/images/dough-end-tall.png,picture,Made here,last frame of scenes/dough,MIT,yes,,2026-12-25,

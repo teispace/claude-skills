@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Stars</title>
+<script type="importmap">{"imports": {"three": "../../../../assets/lib/three.module.js"}}</script>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #040915; }
+  #film { position: absolute; inset: 0; }
+  h1 { position: absolute; left: 56%; top: 50%; translate: 0 -55%; color: #efe6d6; font: 500 17vh/0.98 Georgia, "Noto Serif", serif; letter-spacing: -0.02em; }
+  h1 span { display: block !important; }
+  @media (max-aspect-ratio: 1/1) { h1 { left: 0; right: 0; top: 60%; translate: none; text-align: center; font-size: 10.5vh; } }
+</style>
+<div id="film"></div>
+<h1 id="words"></h1>
+<script type="module">
+  import { stage, ease, split } from '../_lib/stage.js';
+  import { night } from '../_lib/night.js';
+
+  let draw;
+  const words = document.getElementById('words');
+  words.textContent = window.studio?.words?.[0]?.text ?? 'Slow bread.';
+  const parts = split(words);
+  window.ready = night(document.getElementById('film')).then((d) => { draw = d; });
+
+  stage(({ t, beats, ramp }) => {
+    draw?.(t, beats(1));
+    parts.forEach((part, i) => {
+      // Slowly, like something rising.
+      const start = beats(1.6 + i * 0.8);
+      part.style.opacity = ramp(start, start + beats(1.6)) - ramp(beats(5.3), beats(5.9), { ease: ease.in });
+      part.style.transform = `translateY(${ramp(start, start + beats(2.5), { from: 0.35, to: 0 })}em)`;
+    });
+  });
+</script>

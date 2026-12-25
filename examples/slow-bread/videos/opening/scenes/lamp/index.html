@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lamp</title>
+<script type="importmap">{"imports": {"three": "../../../../assets/lib/three.module.js"}}</script>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #040915; }
+  #film, #wall, #glow { position: absolute; inset: 0; }
+  #cord { position: absolute; top: 0; width: 0.35vmin; background: #0b0906; transform-origin: top; }
+  #cap { position: absolute; background: #14100b; border-radius: 1vmin 1vmin 0 0; }
+  #sign { position: absolute; left: 54%; top: 50%; translate: 0 -50%; color: #2a1608; font: 500 11.5vh/1.04 Georgia, "Noto Serif", serif; letter-spacing: -0.015em; }
+  #sign p { font-size: 0.46em; letter-spacing: 0.01em; margin-top: 0.9em; }
+  @media (max-aspect-ratio: 1/1) { #sign { left: 0; right: 0; top: 56%; translate: none; text-align: center; font-size: 7.4vh; } }
+</style>
+<div id="film"></div>
+<div id="wall"></div>
+<div id="cord"></div>
+<div id="cap"></div>
+<div id="glow"></div>
+<div id="sign"><h1 id="line" style="font: inherit"></h1><p>Opens Saturday, 7:00</p></div>
+<script type="module">
+  import { stage, ease } from '../_lib/stage.js';
+  import { night, tall } from '../_lib/night.js';
+
+  const get = (id) => document.getElementById(id);
+  let draw;
+  const text = window.studio?.words?.[0]?.text ?? 'Now on Mill Street, too.';
+  get('line').innerHTML = text.replace('on Mill', 'on<br>Mill').replace(', too', ',<br>too');
+  window.ready = night(get('film')).then((d) => { draw = d; });
+
+  stage(({ t, beats, ramp }) => {
+    if (!draw) return;
+    const { x, y, radius, ball } = draw(beats(6) + t, beats(1));
+    // The cord comes down, takes hold on beat 1, and the light goes on at beat 2.
+    const cord = ramp(0, beats(1), { ease: ease.in });
+    const on = ramp(beats(2), beats(2) + 0.1) * (t < beats(2) + 0.2 ? 0.8 : 1);
+    const pull = t > beats(1) ? Math.exp(-7 * (t - beats(1))) * Math.sin(22 * (t - beats(1))) * radius * 0.05 : 0;
+    const top = y - radius + pull;
+    Object.assign(get('cord').style, { left: `${x}px`, translate: '-50% 0', height: `${top * cord}px` });
+    Object.assign(get('cap').style, { left: `${x - radius * 0.24}px`, width: `${radius * 0.48}px`, height: `${radius * 0.24}px`, top: `${top * cord - radius * 0.16}px` });
+    ball.style.transform += ` translateY(${pull}px)`;
+    if (on > 0) ball.style.filter = `saturate(${0.25 + on * 0.6}) brightness(${1.35 + on * 0.9}) sepia(${on * 0.35})`;
+    get('wall').style.opacity = on;
+    get('wall').style.background = `radial-gradient(circle at ${x}px ${y}px, #f6cf8a 0, #e2a656 ${radius * 1.7}px, #a8632a ${radius * 4}px, #4b2612 ${radius * 7.5}px, #1b0d07 ${radius * 11}px)`;
+    get('glow').style.opacity = on;
+    get('glow').style.background = `radial-gradient(circle at ${x}px ${y}px, #fffbe9 0, #ffeec2 ${radius * 0.8}px, #ffdf9e ${radius * 0.985}px, #ffdf9e55 ${radius * 1.02}px, #ffd58a00 ${radius * 2.3}px)`;
+    get('sign').style.opacity = on;
+    get('sign').querySelector('p').style.opacity = ramp(beats(4), beats(5));
+  });
+</script>

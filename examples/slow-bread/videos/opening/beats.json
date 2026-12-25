@@ -1,0 +1,105 @@
+{
+  "fps": 30,
+  "bpm": 120.0,
+  "beat_frames": 15,
+  "length": 300,
+  "shapes": {
+    "16:9": {
+      "width": 1920,
+      "height": 1080
+    },
+    "9:16": {
+      "width": 1080,
+      "height": 1920
+    }
+  },
+  "scenes": [
+    {
+      "name": "dough",
+      "in": 0,
+      "out": 90,
+      "engine": "blender",
+      "source": "scenes/dough/scene.py"
+    },
+    {
+      "name": "stars",
+      "in": 90,
+      "out": 180,
+      "engine": "html",
+      "source": "scenes/stars/index.html"
+    },
+    {
+      "name": "lamp",
+      "in": 180,
+      "out": 300,
+      "engine": "html",
+      "source": "scenes/lamp/index.html"
+    }
+  ],
+  "words": [
+    {
+      "text": "Slow bread.",
+      "in": 105,
+      "out": 165
+    },
+    {
+      "text": "Now on Mill Street, too.",
+      "in": 210,
+      "out": 300
+    }
+  ],
+  "voice": [],
+  "sounds": [
+    {
+      "file": "audio/effects/thud.wav",
+      "at": 15,
+      "gain": -2.0
+    },
+    {
+      "file": "audio/effects/whoosh.wav",
+      "at": 15,
+      "gain": -20.0
+    },
+    {
+      "file": "audio/effects/click.wav",
+      "at": 210,
+      "gain": -8.0
+    },
+    {
+      "file": "audio/effects/bell.wav",
+      "at": 210,
+      "gain": -10.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 120,
+      "gain": -16.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 135,
+      "gain": -16.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 150,
+      "gain": -16.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 165,
+      "gain": -16.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 180,
+      "gain": -16.0
+    },
+    {
+      "file": "audio/effects/tick.wav",
+      "at": 195,
+      "gain": -16.0
+    }
+  ],
+  "music": null
+}
