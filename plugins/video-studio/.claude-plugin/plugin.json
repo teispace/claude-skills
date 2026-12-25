@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "video-studio",
+  "version": "0.1.0",
+  "description": "Ten skills for making video from brief to upload: sample study, storyboard and beat grid, motion graphics, Blender and three.js, footage and rights, editing, sound, captions, checks and delivery, with one shared command line that needs only Python and ffmpeg.",
+  "author": { "name": "Teispace", "url": "https://github.com/teispace" },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": ["video", "video-editing", "motion-graphics", "ffmpeg", "blender", "threejs", "remotion", "gsap", "whisper", "elevenlabs", "captions", "storyboard"]
+}

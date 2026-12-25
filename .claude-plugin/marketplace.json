@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "teispace",
+  "description": "Open skills for Claude Code by Teispace. The first plugin makes video, from brief to upload.",
+  "owner": { "name": "Teispace", "url": "https://github.com/teispace" },
+  "plugins": [
+    {
+      "name": "video-studio",
+      "source": "./plugins/video-studio",
+      "description": "Make video from brief to upload: study samples, storyboard, motion graphics, 3D, editing, sound, captions, checks and delivery.",
+      "category": "video",
+      "tags": ["video", "motion-graphics", "ffmpeg", "blender", "threejs", "captions"]
+    }
+  ]
+}
