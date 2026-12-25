@@ -9,6 +9,8 @@ Read on 2026-12-25 unless another date is given. "Not confirmed" means that the 
 - [Terms that decide what you may do](#terms-that-decide-what-you-may-do)
 - [Platforms](#platforms)
 - [Captions and sound](#captions-and-sound)
+- [Social networks](#social-networks)
+- [Popular skills](#popular-skills)
 - [Not confirmed](#not-confirmed)
 
 ## Skills and plugins
@@ -77,10 +79,46 @@ The numbers are in [`presets.json`](../plugins/video-studio/skills/video-studio/
 
 ## Captions and sound
 
+Broadcast rules and their sources are in [`broadcast.md`](../plugins/video-studio/skills/video-deliver/references/broadcast.md), and MCP servers for editing and design programs in [`mcp.md`](../plugins/video-studio/skills/video-studio/references/mcp.md).
+
 Forty-two letters a line, five sixths of a second to seven seconds a cue, and 17 to 20 letters a second come from the style guides Netflix publishes for its partners. EBU R 128 asks for -23 LUFS. The -14 LUFS for YouTube is a figure measured by others; YouTube does not publish one.
+
+## Social networks
+
+Read on 2026-12-26. Limits, prices and rules stand in [`networks.md`](../plugins/social-studio/skills/social-publish/references/networks.md), with the page for each. Further pages behind the code:
+
+| Fact | Source |
+| --- | --- |
+| LinkedIn versions by month; posts, pictures, comments | [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api) |
+| Current version of the Graph API: v27.0 | [Changelog](https://developers.facebook.com/docs/graph-api/changelog) |
+| X: AI-written answers need no written approval, one answer for each time someone addresses the account | [Developer guidelines](https://docs.x.com/developer-guidelines) |
+| TikTok: chunks of at least 5 MB, address valid for an hour, unaudited apps only private | [Media transfer guide](https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide) |
+| Buffer has an MCP server of its own | [developers.buffer.com](https://developers.buffer.com/guides/integrations/mcp) |
+| Pages made in bulk to rank are spam, also with AI; no special files for AI answers | [Google on AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content), [AI features](https://developers.google.com/search/docs/appearance/ai-features) |
+
+## Popular skills
+
+Stars on GitHub on 2026-12-26, in thousands. Stars show interest, not quality. We read these to learn what people need; see [credits.md](credits.md).
+
+| Repository | Stars | Need |
+| --- | --- | --- |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 357 | Work habits for software |
+| [obra/superpowers](https://github.com/obra/superpowers) | 344 | Planning, tests first, debugging, review |
+| [anthropics/skills](https://github.com/anthropics/skills) | 212 | Documents, design, skill creation |
+| [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 171 | Interfaces |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 134 | Interfaces that do not look generic |
+| [impeccable](https://github.com/pbakaus/impeccable) | 131 | Design vocabulary and checks |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | 127 | Engineering from idea to release |
+| [archify](https://github.com/tt-a1i/archify) | 114 | Diagrams |
+| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 90 | Security |
+| [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 88 | Research |
+| [humanizer](https://github.com/blader/humanizer) | 84 | Plain writing |
+| [marketingskills](https://github.com/coreyhaines31/marketingskills) | 68 | Copy, search, campaigns |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | 57 | Browser work |
 
 ## Not confirmed
 
+- Whether a Bluesky post may be longer than 300 letters or a picture larger than 1 MB by now; the tool keeps to the known limits. LinkedIn's 3,000 and Instagram's and TikTok's 2,200 letters come from general knowledge and not from the pages we read.
 - The official Blender MCP server: its page did not open for us.
 - X's limits; the longest Reel; safe areas of Reels and TikTok on their own pages. The areas in the presets are estimates or come from others.
 - Which AI video services are best: opinions, from articles. OpenAI's announcement that its Sora service ended was reported in the articles we read; we did not test any service.

@@ -17,6 +17,8 @@ Skills are instructions that Claude follows with your permissions, and scripts t
 - the local file server used for drawing HTML scenes: it listens on 127.0.0.1 only and serves only the project folder
 - a key that is printed, saved or sent to the wrong place
 - a way to spend money without `--spend`
+- a way to make `social.py` send something that nobody approved, send it twice, or send a key to another address than the network's own
+- a comment, page or table that makes a skill follow orders written in it
 
 ## For users
 

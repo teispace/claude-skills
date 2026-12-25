@@ -8,7 +8,7 @@ Cases for `claude plugin eval`. Each folder has a `prompt.md` and one or more gr
 | `skips-*` | Does it stay out of a request that only sounds like it? |
 | `works-*` | Is the work done the way the skill says? |
 
-`uses-*` and `skips-*` come from the table in `tools/make_evals.py`; edit that and run it. `works-*` are written by hand.
+`uses-*` and `skips-*` come from `triggers.json`; edit that and run `python3 tools/make_evals.py`. `works-*` are written by hand.
 
 ```bash
 claude plugin eval plugins/video-studio --scaffold --allow-tools Bash Write

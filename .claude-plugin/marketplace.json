@@ -1,15 +1,100 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "teispace",
-  "description": "Open skills for Claude Code by Teispace. The first plugin makes video, from brief to upload.",
-  "owner": { "name": "Teispace", "url": "https://github.com/teispace" },
+  "description": "Open skills for Claude Code by Teispace: video, social media, writing and research, software, design, and everyday work.",
+  "owner": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
   "plugins": [
     {
       "name": "video-studio",
       "source": "./plugins/video-studio",
       "description": "Make video from brief to upload: study samples, storyboard, motion graphics, 3D, editing, sound, captions, checks and delivery.",
       "category": "video",
-      "tags": ["video", "motion-graphics", "ffmpeg", "blender", "threejs", "captions"]
+      "tags": [
+        "video",
+        "motion-graphics",
+        "ffmpeg",
+        "blender",
+        "threejs",
+        "captions"
+      ]
+    },
+    {
+      "name": "social-studio",
+      "source": "./plugins/social-studio",
+      "description": "Plan, write, schedule, publish, answer and measure social media posts, each sent only after a person's yes.",
+      "category": "marketing",
+      "tags": [
+        "social-media",
+        "scheduling",
+        "instagram",
+        "tiktok",
+        "linkedin",
+        "x",
+        "youtube",
+        "bluesky",
+        "mastodon",
+        "community"
+      ]
+    },
+    {
+      "name": "content-studio",
+      "source": "./plugins/content-studio",
+      "description": "Edit text so it sounds human, write web copy, check pages for search engines and research with sources.",
+      "category": "writing",
+      "tags": [
+        "writing",
+        "editing",
+        "copywriting",
+        "seo",
+        "research",
+        "fact-check"
+      ]
+    },
+    {
+      "name": "dev-studio",
+      "source": "./plugins/dev-studio",
+      "description": "Plan a change, write tests first, find the cause of bugs, review, check security and release.",
+      "category": "development",
+      "tags": [
+        "planning",
+        "tdd",
+        "debugging",
+        "code-review",
+        "security",
+        "release"
+      ]
+    },
+    {
+      "name": "design-studio",
+      "source": "./plugins/design-studio",
+      "description": "Design interfaces, test pages in a browser for function, accessibility and speed, and draw diagrams.",
+      "category": "design",
+      "tags": [
+        "ui",
+        "ux",
+        "accessibility",
+        "performance",
+        "qa",
+        "diagrams",
+        "mermaid"
+      ]
+    },
+    {
+      "name": "work-studio",
+      "source": "./plugins/work-studio",
+      "description": "Turn tables into correct reports and repeated tasks into safe scripts and schedules.",
+      "category": "productivity",
+      "tags": [
+        "data",
+        "csv",
+        "reporting",
+        "automation",
+        "cron",
+        "github-actions"
+      ]
     }
   ]
 }

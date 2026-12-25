@@ -21,12 +21,12 @@ python3 tools/validate.py
 cd tests && python3 -m unittest
 ```
 
-You need Python 3.9 or newer and ffmpeg. The tests that draw need Node 22 and a Chromium browser, and one needs Blender; they are skipped without them.
+You need Python 3.9 or newer, and ffmpeg for the video plugin. The tests that draw need Node 22 and a Chromium browser, and one needs Blender; they are skipped without them.
 
 To try your copy in Claude Code:
 
 ```bash
-claude --plugin-dir plugins/video-studio
+claude --plugin-dir plugins/video-studio   # or another plugin
 ```
 
 ## Rules
@@ -35,8 +35,8 @@ claude --plugin-dir plugins/video-studio
 2. **True and dated.** A fact that can change has a source and a date in [docs/research.md](docs/research.md). Say "tested" only for what you ran.
 3. **No new packages.** Scripts use Python's own library, ffmpeg and Node's own modules. Other tools are the user's choice.
 4. **Works everywhere.** macOS, Linux, Windows. Paths with spaces, any script and language.
-5. **No spending without a yes.** Nothing that costs money may start by itself.
-6. **Rights.** Nothing that helps to copy a voice or face without consent, or to get around copy protection.
+5. **No spending and no sending without a yes.** Nothing that costs money or speaks in someone's name may start by itself. The script has to ask, not only the instructions.
+6. **Rights.** Nothing that helps to copy a voice or face without consent, to get around copy protection, to fake likes, reviews or people, or to break a network's terms.
 7. **Nothing private.** No keys, no clips or brands of clients, no paths from your computer.
 8. **Small.** A skill's description is loaded in every session of everyone who installs it. Every line must earn its place.
 

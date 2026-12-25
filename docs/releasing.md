@@ -2,7 +2,7 @@
 
 For maintainers.
 
-1. In a pull request: raise `version` in `plugins/NAME/.claude-plugin/plugin.json` and, for video-studio, `VERSION` in `scripts/studiolib/__init__.py`. Move the lines in `CHANGELOG.md` from "Unreleased" to the new version with its date.
+1. In a pull request: raise `version` in `plugins/NAME/.claude-plugin/plugin.json` and `VERSION` in the script's own package: `studiolib/__init__.py` for video-studio, `sociallib/__init__.py` for social-studio. Each plugin has its own number and its own tag. Move the lines in `CHANGELOG.md` from "Unreleased" to the new version with its date.
 2. Title: `chore(release): video-studio 0.2.0`. Merge when the checks are green.
 3. Tag the merged commit and publish:
 

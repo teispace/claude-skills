@@ -1,6 +1,6 @@
 # Why it is built this way
 
-Written on 2026-12-25 for version 0.1.0. When a decision changes, add to the table at the end instead of rewriting history.
+Written on 2026-12-25 for video-studio 0.1.0, with a part about the other plugins from 2026-12-26. When a decision changes, add to the table at the end instead of rewriting history.
 
 ## Contents
 
@@ -9,6 +9,7 @@ Written on 2026-12-25 for version 0.1.0. When a decision changes, add to the tab
 - [Where the line is drawn](#where-the-line-is-drawn)
 - [The method](#the-method)
 - [The command line](#the-command-line)
+- [The other plugins](#the-other-plugins)
 - [What we left out](#what-we-left-out)
 - [How we know that it works](#how-we-know-that-it-works)
 - [Decisions](#decisions)
@@ -54,6 +55,18 @@ It does what has one right answer: counting, placing, measuring, encoding. It do
 - Paid calls need `--spend`. A refusal that only the instructions ask for is not enough.
 - `deliver` refuses to change the shape of a film without being told how.
 
+## The other plugins
+
+We looked at what people install most, in the stars on GitHub and in the counts on [skills.sh](https://skills.sh), in December 2026. The same needs come back: planning, tests, debugging, review, interfaces that do not all look alike, text that sounds human, search engines, research, security, diagrams, social media, automation. Each of the twenty skills here answers one of them. We wrote no skills for Word, Excel, PowerPoint and PDF, because Anthropic's own are good.
+
+**Why five more plugins, and not one.** All descriptions of an installed plugin are in every session. Someone who cuts films should not pay for code review. So a plugin is a subject that one person wants as a whole.
+
+**Short pages.** Claude knows how to write a test. It does not always see the test fail first. The pages hold the order of work, the traps and the checks, and little that Claude knows anyway.
+
+**Social posts need a yes in the script, too.** An instruction can get lost in a long session. `social.py` therefore stores a fingerprint of the approved text, settings and files, and sends nothing that differs. It writes "unsure" before each request and "sent" after it, so that a broken line leads to a look at the account and not to a second post. The script cannot know who typed the approval. The skill has to ask for it, and a person has to watch.
+
+**No automatic answers, likes or follows.** Networks forbid most of it, and the rest harms the person in whose name it happens.
+
 ## What we left out
 
 - **A web interface.** The conversation is the interface.
@@ -71,4 +84,6 @@ See [testing.md](testing.md) for what was run and what was not. Whether Claude p
 | --- | --- | --- |
 | 2026-12-25 | A marketplace called `teispace`, with plugins by subject | Skills that are not about video can join without a change for users |
 | 2026-12-25 | Ten skills in one plugin | They share one command line; separate plugins could not rely on it |
+| 2026-12-26 | Five plugins beside video-studio, by subject | Nobody has to load descriptions they do not need |
+| 2026-12-26 | A fingerprint of what was approved, in `social.py` | A rule that only stands in the instructions is not enough for something that cannot be taken back |
 | 2026-12-25 | MIT | Same as our other public work, and simple for everyone |

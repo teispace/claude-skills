@@ -11,7 +11,7 @@ Read the official pages first: [the format](https://agentskills.io/specification
 - [References](#references)
 - [Scripts](#scripts)
 - [Evals](#evals)
-- [Another subject than video](#another-subject-than-video)
+- [A new plugin](#a-new-plugin)
 
 ## Is it a skill?
 
@@ -23,7 +23,7 @@ Give the task to Claude without it, three times. Write down what goes wrong. If 
 2. Copy `templates/skill` to `plugins/PLUGIN/skills/NAME`.
 3. Write three requests as a person would type them, and one that only sounds similar.
 4. Write the page. Then use it for a real job, and watch where Claude hesitates.
-5. Add the cases to `tools/make_evals.py`, and run it.
+5. Add the cases to `evals/triggers.json` of the plugin, and run `python3 tools/make_evals.py`.
 6. Run `python3 tools/validate.py` and the tests.
 
 ## The description
@@ -64,6 +64,6 @@ Write one when the same code would be written again each time, or when exactness
 
 Two requests for which the skill must open, one for which it must not, and for larger skills one real job. The near miss teaches most: "add a fade when the menu opens on our React site" is not a job for `video-motion`.
 
-## Another subject than video
+## A new plugin
 
 Make a new folder in `plugins/` with its own manifest, `skills/` and `evals/`, and add it to `.claude-plugin/marketplace.json`. A plugin is one subject that people would install as a whole. Its name must not start with `claude-`. `tools/validate.py` picks it up by itself.
