@@ -1,0 +1,26 @@
+{
+  "uses": {
+    "plain-writing": [
+      "This reads like ChatGPT wrote it. Can you make it sound like a person? It's in about-me.md",
+      "shorten letter.txt by half without losing anything important"
+    ],
+    "web-copy": [
+      "Write the landing page text for our invoicing app for plumbers.",
+      "our homepage headline is 'Empowering seamless solutions'. give me something better, we sell used laptops with 2 year warranty"
+    ],
+    "seo-check": [
+      "Why doesn't our pricing page show up in Google? The site is in dist/",
+      "do an seo audit of public/index.html"
+    ],
+    "source-research": [
+      "Research which password managers for families store data in the EU, with sources please.",
+      "is it true that cold showers strengthen the immune system? what does the evidence say"
+    ]
+  },
+  "skips": {
+    "plain-writing": "Translate the strings in de.json that are still missing.",
+    "web-copy": "The headline on the home page overlaps the picture on phones. Fix the CSS.",
+    "seo-check": "Add a search box that filters the product list.",
+    "source-research": "Find where in this repository the session timeout is set."
+  }
+}

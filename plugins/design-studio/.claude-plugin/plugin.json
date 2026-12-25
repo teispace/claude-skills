@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "design-studio",
+  "version": "0.1.0",
+  "description": "Interfaces and pictures of systems: design with a character of its own, checks in a real browser for function, access and speed, and diagrams.",
+  "author": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "accessibility",
+    "performance",
+    "qa",
+    "diagrams",
+    "mermaid"
+  ]
+}

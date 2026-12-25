@@ -1,0 +1,16 @@
+{
+  "uses": {
+    "data-report": [
+      "sales.csv has two years of orders. What stands out? My boss wants half a page.",
+      "the totals in export.csv dont match what the shop says. whats wrong with the file"
+    ],
+    "automate-task": [
+      "Every Monday I download three reports, rename them and put them in a folder. Can that run by itself?",
+      "write me something that backs up ~/Documents/taxes to the external drive every evening"
+    ]
+  },
+  "skips": {
+    "data-report": "Convert this recipe to grams.",
+    "automate-task": "Do I have to do anything by hand when I update to the next macOS?"
+  }
+}

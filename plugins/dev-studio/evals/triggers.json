@@ -1,0 +1,36 @@
+{
+  "uses": {
+    "plan-change": [
+      "We want to let customers have several addresses instead of one. How should we go about it? Don't write code yet.",
+      "break the move from REST to webhooks for order updates into steps we can release one by one"
+    ],
+    "test-first": [
+      "Add a rule that vouchers expire after 90 days. Do it test driven.",
+      "tests/checkout.test.ts fails about every tenth run. make it reliable"
+    ],
+    "debug-cause": [
+      "Since yesterday the export gives an empty file, but only on the server. Find out why.",
+      "npm run build dies with 'heap out of memory' after i updated the packages"
+    ],
+    "review-change": [
+      "Can you review my branch before I merge it?",
+      "the reviewer left 9 comments in review.md, go through them with me, i think some are wrong"
+    ],
+    "secure-code": [
+      "We go live next week. Check our API for security holes.",
+      "i pushed my stripe key to github by accident. what now"
+    ],
+    "ship-release": [
+      "Commit this and open a pull request.",
+      "write release notes for everything since v2.3.0"
+    ]
+  },
+  "skips": {
+    "plan-change": "Rename the variable cnt to count in utils.js.",
+    "test-first": "Give me five questions for a job interview that test teamwork.",
+    "debug-cause": "What does the 'finally' keyword do in Python?",
+    "review-change": "Write a review of the restaurant we visited, four stars.",
+    "secure-code": "What is a good way to remember many passwords?",
+    "ship-release": "How do I ship a parcel to Norway cheaply?"
+  }
+}

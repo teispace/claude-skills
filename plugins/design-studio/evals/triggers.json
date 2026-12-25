@@ -1,0 +1,21 @@
+{
+  "uses": {
+    "interface-design": [
+      "Build a page for my pottery classes. It shouldn't look like every other website.",
+      "the settings screen in src/Settings.tsx looks dated, redesign it"
+    ],
+    "web-check": [
+      "Test the signup on localhost:3000 on phone and desktop and tell me what is broken.",
+      "is our site usable with only a keyboard? public/index.html"
+    ],
+    "diagram-draw": [
+      "Draw how a request goes through the services in this repo.",
+      "make an er diagram from schema.sql"
+    ]
+  },
+  "skips": {
+    "interface-design": "Design a database schema for a library.",
+    "web-check": "Check whether the word 'colour' is spelled the same way in all docs.",
+    "diagram-draw": "Draw up a short contract for renting out my garage."
+  }
+}

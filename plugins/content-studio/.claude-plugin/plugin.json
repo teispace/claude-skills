@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "content-studio",
+  "version": "0.1.0",
+  "description": "Words and facts: plain editing in the writer's own voice, website copy, search engine checks with a page audit script, and research in which each claim has a source.",
+  "author": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "copywriting",
+    "seo",
+    "research",
+    "fact-check"
+  ]
+}

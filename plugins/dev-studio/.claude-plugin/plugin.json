@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "dev-studio",
+  "version": "0.1.0",
+  "description": "Six working habits for software: plan a change, test first, find causes, review, secure, release.",
+  "author": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "tdd",
+    "debugging",
+    "code-review",
+    "security",
+    "release"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "work-studio",
+  "version": "0.1.0",
+  "description": "Everyday office work: look into tables and report on them, with a script that finds errors in the data, and turn repeated tasks into safe automation.",
+  "author": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "data",
+    "csv",
+    "reporting",
+    "automation",
+    "cron",
+    "github-actions"
+  ]
+}
