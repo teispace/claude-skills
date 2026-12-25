@@ -104,7 +104,7 @@ def fit_filter(size, fit="fill", x=0.5, y=0.5):
     if fit == "pad":
         return f"scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad={w}:{h}:-1:-1,setsar=1"
     if fit == "blur":
-        return (f"split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=24:3,eq=brightness=-0.12[back];"
+        return (f"split[a][b];[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur={min(24, min(w, h) // 5)}:3,eq=brightness=-0.12[back];"
                 f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos[front];[back][front]overlay=(W-w)/2:(H-h)/2,setsar=1")
     raise StudioError(f"fit '{fit}' is not fill, pad or blur.")
 

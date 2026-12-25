@@ -14,9 +14,14 @@
   fx         make simple sound effects and a placeholder rhythm, free of any licence
   voice      speak a list of lines: a free placeholder, or ElevenLabs after a yes
   mix        voice, music and effects on exact frames, with the music ducked
-  pauses     find the pauses in speech and write a cut list without them
-  assemble   cut and join footage from a cut list
-  captions   make, check and burn in subtitles
+  sync       line up cameras and sound recorders by their sound
+  proxy      small copies of heavy footage to cut with
+  pauses     find the pauses in speech, or filler words, and write a cut list without them
+  assemble   cut and join footage of any length from a cut list
+  export     the cut list as a timeline for Resolve, Premiere or Final Cut Pro
+  split      split a long file without encoding it again
+  chapters   check a chapter list and put it into the file
+  captions   make, retime, check and burn in subtitles
   safe       show the area the apps cover on a frame
   check      measure a finished file against what a platform asks for
   deliver    make the upload files
@@ -37,7 +42,8 @@ from studiolib.core import StudioError
 COMMANDS = {
     "doctor": "doctor", "new": "project", "add": "project", "status": "project", "catalog": "catalog",
     "study": "study", "sheet": "study", "strip": "study", "beats": "beats", "render": "render",
-    "fx": "fx", "voice": "voice", "mix": "mix", "pauses": "cut", "assemble": "cut", "captions": "captions",
+    "fx": "fx", "voice": "voice", "mix": "mix", "pauses": "cut", "assemble": "cut", "export": "exchange",
+    "sync": "footage", "proxy": "footage", "split": "footage", "chapters": "footage", "captions": "captions",
     "safe": "check", "check": "check", "deliver": "deliver", "licences": "licences", "licenses": "licences",
 }
 

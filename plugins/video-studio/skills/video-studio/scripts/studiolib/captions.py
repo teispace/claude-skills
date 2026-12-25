@@ -270,6 +270,34 @@ def ass(cues, style, w, h):
     return head + "".join(f"Dialogue: 0,{time(c['start'])},{time(c['end'])},Default,{clean(c['text'])}\n" for c in cues)
 
 
+def retime(cut_list, sets):
+    """Words said in the footage, at the moment they are heard in the film."""
+    from .timeline import Plan
+    plan, scripts = Plan(cut_list), {}
+    for item in sets:
+        name, _, file = item.rpartition("=")
+        scripts[name] = read_words(read_json(file))
+    if len(scripts) != len(sets):
+        raise StudioError("Give one transcript for everything, or NAME=FILE for each source.")
+    out = []
+    for begin, end, clips in plan.voices():
+        for i, c in enumerate(clips):  # in a dissolve each clip speaks for its own half
+            a, b = (begin, end) if len(clips) == 1 else ((begin, (begin + end) // 2), ((begin + end) // 2, end))[i]
+            h = plan.heard(c)
+            names = ("", c.get("source"), h.get("file"), Path(h.get("file", "")).name, Path(h.get("file", "")).stem)
+            words = next((scripts[n] for n in names if n in scripts), None)
+            if words is None or c.get("mute") or c.get("reverse") or h["still"]:
+                continue
+            first, speed, fps = float(h["in"] + h["shift"]), float(c["speed"]), float(plan.fps)
+            for w in words:
+                s, e = ((t - first) / speed + c["start"] / fps for t in (w["start"], w["end"]))
+                if a / fps <= (s + e) / 2 < b / fps:
+                    out.append({**w, "start": round(max(s, a / fps), 3), "end": round(min(e, b / fps), 3)})
+    if not out:
+        raise StudioError("None of the words fall inside the film. Is this the transcript of the right file?")
+    return out
+
+
 def load_cues(path, o):
     path = Path(path)
     if path.suffix.lower() in (".srt", ".vtt"):
@@ -286,6 +314,10 @@ def load_cues(path, o):
 def main(_, argv):
     a = argparse.ArgumentParser(prog="studio.py captions", description="Make, check and burn in subtitles.")
     sub = a.add_subparsers(dest="do", required=True)
+    s = sub.add_parser("retime", help="move word times from the footage to the cut film", description="Word times of the footage become word times of the film a cut list makes.")
+    s.add_argument("source", help="cut list (.json)")
+    s.add_argument("--words", nargs="+", required=True, help="transcript, or NAME=FILE for each source or file name in the list")
+    s.add_argument("-o", "--out", required=True)
     for name, text in (("make", "word times to .srt, .vtt, .ass and .json"), ("check", "reading speed, length, overlaps"), ("burn", "draw them into the film")):
         s = sub.add_parser(name, help=text, description=text)
         if name == "burn":
@@ -304,6 +336,11 @@ def main(_, argv):
             s.add_argument("--with", dest="using", choices=("auto", "browser", "libass"), default="auto")
             s.add_argument("--crf", type=int, default=17)
     o = a.parse_args(argv)
+    if o.do == "retime":
+        words = retime(o.source, o.words)
+        write_json(o.out, {"words": words})
+        say(f"{len(words)} words on the clock of the film: {o.out}")
+        return 0
     cues = load_cues(o.source, o)
     if o.do == "make":
         base = Path(o.out)
