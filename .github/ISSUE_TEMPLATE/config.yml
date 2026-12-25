@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/teispace/claude-skills/discussions/categories/q-a
+    about: Ask how to do something.
+  - name: Idea that is not clear yet
+    url: https://github.com/teispace/claude-skills/discussions/categories/ideas
+    about: Think out loud with others first.
+  - name: Security fault
+    url: https://github.com/teispace/claude-skills/security/advisories/new
+    about: Please report privately.

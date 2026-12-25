@@ -1,0 +1,18 @@
+title: "Made with it: "
+body:
+  - type: textarea
+    id: film
+    attributes:
+      label: The film
+      description: A link or a file, and what it is for. Only show what you may show.
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How was it made?
+      description: Skills and tools, time, computer, cost.
+  - type: textarea
+    id: hard
+    attributes:
+      label: What went badly?
+      description: This helps us most.

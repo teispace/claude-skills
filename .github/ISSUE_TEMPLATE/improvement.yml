@@ -1,0 +1,27 @@
+name: Improvement
+description: Make a skill, a script or a page better.
+title: "improve: "
+labels: [enhancement, needs triage]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What were you trying to make?
+      description: The job, not the solution.
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+    validations: { required: true }
+  - type: textarea
+    id: proof
+    attributes:
+      label: What makes you think it is better?
+      description: A source with a date, two frames side by side, or a time measured.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you make it?
+      options:
+        - label: I can open a pull request.

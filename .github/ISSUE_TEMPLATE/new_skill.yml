@@ -1,0 +1,36 @@
+name: New skill
+description: Propose a skill or a plugin, for video or anything else.
+title: "skill: "
+labels: [new skill, proposal, needs triage]
+body:
+  - type: textarea
+    id: asks
+    attributes:
+      label: Three things a person would say
+      description: In everyday words, as they would type them to Claude.
+    validations: { required: true }
+  - type: textarea
+    id: gap
+    attributes:
+      label: What does Claude do badly without it?
+      description: Try it first, and tell us what came out.
+    validations: { required: true }
+  - type: textarea
+    id: knows
+    attributes:
+      label: What would the skill know or do?
+      description: A workflow, facts that are hard to find, a script.
+    validations: { required: true }
+  - type: textarea
+    id: near
+    attributes:
+      label: What is near it?
+      description: Skills here or elsewhere that do something like it, and how this differs.
+    validations: { required: true }
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Rights
+      options:
+        - label: It will be my own words and code.
+          required: true
