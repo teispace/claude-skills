@@ -1,0 +1,31 @@
+{
+  "uses": {
+    "social-plan": [
+      "We open a small bike repair shop in May. Which social networks should we be on and what do we post in the first month? I have maybe 3 hours a week.",
+      "make me a content calendar for january for our yoga studio"
+    ],
+    "social-create": [
+      "Turn notes/talk.md into a LinkedIn post and a thread for X.",
+      "need a caption for a photo of our new sourdough, insta, nothing cheesy"
+    ],
+    "social-publish": [
+      "Schedule the post in post.txt for Bluesky and Mastodon tomorrow at 9.",
+      "set it up so i can post to linkedin and threads from here instead of opening each app"
+    ],
+    "social-reply": [
+      "Someone left an angry comment under our reel saying the delivery took 3 weeks. What do I answer?",
+      "go through the youtube comments from this week and tell me which need an answer"
+    ],
+    "social-measure": [
+      "insights.csv is our Instagram export for November. Which kind of post works best for us?",
+      "is it better for us to post in the morning or the evening? the numbers of the last 40 posts are in posts.csv"
+    ]
+  },
+  "skips": {
+    "social-plan": "Plan the seating for a wedding with 80 guests.",
+    "social-create": "Write the commit message for the staged changes.",
+    "social-publish": "Publish this npm package to the registry.",
+    "social-reply": "Reply to the landlord's email and ask when the heating will be repaired.",
+    "social-measure": "Measure how long the test suite takes and tell me which test is slowest."
+  }
+}

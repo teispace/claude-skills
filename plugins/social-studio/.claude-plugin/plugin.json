@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "social-studio",
+  "version": "0.1.0",
+  "description": "Social media from plan to answer: strategy and calendar, posts for each network, publishing and scheduling through official APIs after your yes, comments, and numbers. Eleven networks, one queue of files.",
+  "author": {
+    "name": "Teispace",
+    "url": "https://github.com/teispace"
+  },
+  "homepage": "https://github.com/teispace/claude-skills",
+  "repository": "https://github.com/teispace/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "x",
+    "youtube",
+    "bluesky",
+    "mastodon",
+    "community"
+  ]
+}
