@@ -14,8 +14,9 @@ from studiolib import timeline
 
 def greys(path):
     """The mean brightness of every frame."""
-    raw = core.ffmpeg("-loglevel", "error", "-i", path, "-map", "0:v:0", "-vf", "format=yuv420p,extractplanes=y,scale=8:8:flags=area", "-pix_fmt", "gray", "-f", "rawvideo", "-", binary=True).stdout
-    return [sum(raw[i:i + 64]) / 64 for i in range(0, len(raw), 64)]
+    # The first 64 of 96 bytes of an 8x8 yuv420p frame are its brightness. No other format, so no version of ffmpeg stretches the range.
+    raw = core.ffmpeg("-loglevel", "error", "-i", path, "-map", "0:v:0", "-vf", "scale=8:8:flags=area,format=yuv420p", "-f", "rawvideo", "-", binary=True).stdout
+    return [sum(raw[i:i + 64]) / 64 for i in range(0, len(raw), 96)]
 
 
 class Rates(unittest.TestCase):
